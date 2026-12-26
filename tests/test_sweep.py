@@ -48,6 +48,8 @@ def test_sweep_skips_deletion_if_lookup_fails(dns, caplog):
         ({"DNS_APEX": " example.co.uk "}, "api.example.co.uk", "example.co.uk"),
         ({}, "api.example.com", "example.com"),
         ({"DNS_APEX": ""}, "example.com", "example.com"),
+        ({"DNS_APEX": "a4.fit"}, "serverless.oneclick.video", "oneclick.video"),
+        ({"DNS_APEX": "a4.fit"}, "speakup.a4.fit", "a4.fit"),
         ({}, "localhost", "localhost"),
     ],
 )

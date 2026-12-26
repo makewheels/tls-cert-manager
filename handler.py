@@ -64,9 +64,9 @@ def apex_of(cfg, domain):
 
     不用 alidns GetMainDomainName：那个接口不支持 RAM 子账号授权。
     """
-    apex = cfg.env.get("DNS_APEX")
-    if apex:
-        return apex.strip()
+    apex = (cfg.env.get("DNS_APEX") or "").strip()
+    if apex and (domain == apex or domain.endswith("." + apex)):
+        return apex
     parts = domain.split(".")
     return ".".join(parts[-2:]) if len(parts) >= 2 else domain
 
